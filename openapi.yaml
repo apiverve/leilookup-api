@@ -1,0 +1,145 @@
+openapi: 3.0.4
+info:
+  title: LEI Lookup
+  description: >-
+    LEI Lookup returns the GLEIF record for any of the 3.5 million Legal Entity
+    Identifiers: legal name, legal form, jurisdiction, registered and
+    headquarters address, registration authority ID, entity and registration
+    status and renewal date, plus direct and ultimate parents, fund managers and
+    branch head offices. Search by the start of a legal name to find an entity's
+    LEI.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/leilookup:
+    get:
+      summary: LEI Lookup
+      description: >-
+        Get the GLEIF record for one Legal Entity Identifier, with its parent
+        and fund relationships.
+      operationId: leilookup
+      parameters:
+        - name: lei
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            The 20-character Legal Entity Identifier. Spaces and dashes are
+            ignored; letters may be lower case.
+          example: G5GSEF7VJP5I7OUK5573
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  lei: G5GSEF7VJP5I7OUK5573
+                  legalName: BARCLAYS BANK PLC
+                  legalNameLanguage: en
+                  otherNames: []
+                  transliteratedNames: []
+                  entityStatus: ACTIVE
+                  entityCategory: GENERAL
+                  entitySubCategory: null
+                  legalForm:
+                    code: B6ES
+                    other: null
+                  jurisdiction: GB
+                  creationDate: '1971-10-04'
+                  expiration: null
+                  successor: null
+                  legalAddress:
+                    addressLines:
+                      - 1 CHURCHILL PLACE
+                    addressNumber: null
+                    addressNumberWithinBuilding: null
+                    mailRouting: null
+                    city: LONDON
+                    region: GB-LND
+                    postalCode: E14 5HP
+                    country: GB
+                  headquartersAddress:
+                    addressLines:
+                      - 1 CHURCHILL PLACE
+                    addressNumber: null
+                    addressNumberWithinBuilding: null
+                    mailRouting: null
+                    city: LONDON
+                    region: GB-LND
+                    postalCode: E14 5HP
+                    country: GB
+                  registrationAuthority:
+                    id: RA000585
+                    otherId: null
+                    entityId: '01026167'
+                  registration:
+                    status: ISSUED
+                    initialRegistrationDate: '2012-06-06'
+                    lastUpdateDate: '2026-04-13'
+                    nextRenewalDate: '2027-04-30'
+                    managingLou: 213800WAVVOPS85N2205
+                    validationSources: FULLY_CORROBORATED
+                    conformityFlag: CONFORMING
+                  directParent:
+                    lei: 213800LBQA1Y9L22JB70
+                    legalName: BARCLAYS PLC
+                    country: GB
+                    relationshipStatus: ACTIVE
+                    startDate: '2024-01-01'
+                  ultimateParent:
+                    lei: 213800LBQA1Y9L22JB70
+                    legalName: BARCLAYS PLC
+                    country: GB
+                    relationshipStatus: ACTIVE
+                    startDate: '2024-01-01'
+                  fundManager: null
+                  umbrellaFund: null
+                  masterFund: null
+                  headOffice: null
+                  childCounts:
+                    directChildren: 73
+                    ultimateChildren: 0
+                    managedFunds: 32
+                    subFunds: 0
+                    feederFunds: 0
+                    branches: 3
+                  dataAsOf: '2026-11-28'
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
