@@ -1,0 +1,16 @@
+name: apiverve_leilookup
+description: "LEI Lookup returns the GLEIF record for any of the 3.5 million Legal Entity Identifiers: legal name, legal form, jurisdiction, registered and headquarters address, registration authority ID, entity and registration status and renewal date, plus direct and ultimate parents, fund managers and branch head offices. Search by the start of a legal name to find an entity's LEI."
+version: 1.2.7
+homepage: https://apiverve.com/marketplace/leilookup?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/leilookup-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
