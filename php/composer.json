@@ -1,7 +1,7 @@
 {
     "name": "apiverve/leilookup",
     "description": "LEI Lookup returns the GLEIF record for any of the 3.5 million Legal Entity Identifiers: legal name, legal form, jurisdiction, registered and headquarters address, registration authority ID, entity and registration status and renewal date, plus direct and ultimate parents, fund managers and branch head offices. Search by the start of a legal name to find an entity's LEI.",
-    "version": "1.2.7",
+    "version": "1.2.8",
     "type": "library",
     "license": "MIT",
     "authors": [
